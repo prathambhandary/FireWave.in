@@ -4,9 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FireWave | Certificate Portal</title>
+<meta name="theme-color" content="#101c30">
+<title>FireWave | Certification Authority</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --navy: #101c30;
+    --navy-light: #1b2b43;
+    --gold: #bd9954;
+    --gold-light: #e6d3a5;
+    --paper: #fffdf5;
+    --ink: #292a2b;
+    --muted: #89877e;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,204 +28,433 @@
 }
 
 body {
-    background: #eeeeeb;
-    color: #222;
-    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 15%, #263a53 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 85%, #25364d 0%, transparent 45%),
+        var(--navy);
     min-height: 100vh;
-    padding: 25px 15px;
+    font-family: 'DM Sans', sans-serif;
+    color: white;
+    padding: 25px 18px 60px;
 }
+
+/* HEADER */
 
 header {
-    max-width: 850px;
+    max-width: 1050px;
     margin: auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 15px 0;
-    border-bottom: 1px solid #ccc;
+    justify-content: space-between;
+    padding: 15px 5px 25px;
+    border-bottom: 1px solid #ffffff1c;
 }
 
-.logo {
-    font-weight: 900;
-    letter-spacing: 2px;
-    font-size: 17px;
-}
-
-.logo span {
-    color: #777;
-}
-
-nav {
-    font-size: 11px;
-    color: #777;
-    letter-spacing: 1px;
-}
-
-main {
-    max-width: 850px;
-    margin: 50px auto;
-}
-
-.heading {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.heading small {
-    color: #777;
+.brand {
+    font-size: 19px;
+    font-weight: 800;
     letter-spacing: 3px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.header-right {
     font-size: 10px;
+    letter-spacing: 2px;
+    color: #aeb9c8;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    margin: 55px auto 38px;
+}
+
+.intro .eyebrow {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 4px;
     font-weight: bold;
 }
 
-.heading h1 {
-    font-size: 28px;
+.intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 500;
     margin-top: 12px;
 }
 
+.intro p {
+    font-size: 12px;
+    color: #aeb9c8;
+    margin-top: 8px;
+}
+
+/* CERTIFICATE */
+
+.certificate-wrap {
+    max-width: 900px;
+    margin: auto;
+    padding: 12px;
+    background: linear-gradient(
+        135deg,
+        #e8d4a0,
+        #96733c,
+        #ead7a7,
+        #a17e45
+    );
+    box-shadow:
+        0 30px 80px #00000055,
+        0 5px 20px #00000033;
+}
+
 .certificate {
-    background: #fffef8;
-    border: 8px double #b39a65;
-    outline: 1px solid #b39a65;
-    outline-offset: 5px;
-    padding: 45px 25px;
-    text-align: center;
     position: relative;
-    box-shadow: 0 10px 35px #00000012;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 50%, #ffffff 0%, #fffdf5 75%);
+    color: var(--ink);
+    text-align: center;
+    padding: 60px 35px 40px;
+    border: 2px solid #9e814c;
 }
 
-.emoji {
-    font-size: 34px;
-    margin-bottom: 15px;
-}
+/* WATERMARK */
 
-.institute {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: #8b774e;
+.certificate::before {
+    content: "FW";
+    position: absolute;
+    font-family: Georgia, serif;
+    font-size: 260px;
     font-weight: bold;
+    color: #bd9954;
+    opacity: 0.045;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.certificate::after {
+    content: "🐦";
+    position: absolute;
+    font-size: 190px;
+    opacity: 0.035;
+    right: 15px;
+    bottom: 15px;
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+/* ORNAMENTS */
+
+.corner {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border-color: var(--gold);
+    border-style: solid;
+    z-index: 2;
+}
+
+.tl {
+    top: 15px;
+    left: 15px;
+    border-width: 2px 0 0 2px;
+}
+
+.tr {
+    top: 15px;
+    right: 15px;
+    border-width: 2px 2px 0 0;
+}
+
+.bl {
+    bottom: 15px;
+    left: 15px;
+    border-width: 0 0 2px 2px;
+}
+
+.br {
+    bottom: 15px;
+    right: 15px;
+    border-width: 0 2px 2px 0;
+}
+
+.emblem {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 22px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: #f8f2e3;
+    box-shadow: 0 0 0 5px #bd995410;
+}
+
+.authority {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #957643;
 }
 
 .certificate h2 {
-    font-family: Georgia, serif;
-    font-size: clamp(27px, 6vw, 42px);
-    font-weight: normal;
-    margin: 22px 0 12px;
-    color: #302c23;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(37px, 7vw, 65px);
+    font-weight: 600;
+    color: #19283b;
+    margin: 20px 0 5px;
 }
 
-.description {
-    color: #777;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.recipient {
-    font-family: Georgia, serif;
-    font-size: clamp(24px, 5vw, 35px);
-    color: #80683d;
-    border-bottom: 1px solid #c9b98e;
-    display: inline-block;
-    padding: 12px 25px;
-    margin: 25px 0;
-    word-break: break-word;
-}
-
-.award {
-    font-size: 23px;
-    font-weight: bold;
-    margin: 10px 0 20px;
-    color: #302c23;
-}
-
-.details {
-    font-size: 11px;
-    color: #888;
-    line-height: 2;
-}
-
-.seal {
-    width: 75px;
-    height: 75px;
-    border: 2px solid #aa3030;
-    border-radius: 50%;
-    color: #aa3030;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 11px;
-    font-weight: bold;
-    line-height: 1.3;
-    transform: rotate(-15deg);
-    margin: 25px auto;
-}
-
-.signature {
-    font-family: Georgia, serif;
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
     font-style: italic;
-    font-size: 22px;
-    margin-top: 15px;
+    color: #858078;
 }
 
-.sign-label {
-    font-size: 10px;
-    color: #888;
-    margin-top: 5px;
+.separator {
+    width: 90px;
+    height: 2px;
+    background: var(--gold);
+    margin: 28px auto;
 }
 
-.certificate-footer {
-    border-top: 1px solid #ddd1b2;
-    padding-top: 15px;
-    margin-top: 30px;
-    font-size: 10px;
-    color: #999;
+.presented {
+    color: #858078;
+    font-size: 12px;
     letter-spacing: 1px;
 }
 
+.recipient {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 6vw, 49px);
+    font-weight: 600;
+    color: #9b7841;
+    padding: 12px 15px;
+    display: inline-block;
+    min-width: 240px;
+    border-bottom: 1px solid #c6ad7b;
+    margin: 10px 0 20px;
+    overflow-wrap: anywhere;
+}
+
+.body-text {
+    max-width: 570px;
+    margin: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #66645e;
+}
+
+.award {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(18px, 4vw, 25px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #17283e;
+    margin: 20px 0;
+}
+
+.award span {
+    color: #a17b3f;
+}
+
+/* SEAL */
+
+.seal {
+    width: 105px;
+    height: 105px;
+    margin: 30px auto;
+    border: 2px solid #a17b3f;
+    outline: 1px dashed #a17b3f;
+    outline-offset: 5px;
+    border-radius: 50%;
+    background: #f5ecd8;
+    color: #92713d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transform: rotate(-12deg);
+    box-shadow: inset 0 0 0 5px #a17b3f18;
+}
+
+.seal strong {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.seal small {
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+/* DETAILS */
+
+.metadata {
+    font-size: 10px;
+    color: #89877e;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+.signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: #27364b;
+    margin-top: 25px;
+}
+
+.sign-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8b867a;
+    margin-top: 5px;
+}
+
+.cert-footer {
+    border-top: 1px solid #ded3b8;
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: 9px;
+    color: #9b927f;
+    letter-spacing: 2px;
+}
+
+/* ACTIONS */
+
 .actions {
     text-align: center;
-    margin-top: 35px;
+    margin: 35px auto;
 }
 
 button {
-    background: #242424;
-    color: white;
-    border: none;
-    padding: 14px 24px;
-    border-radius: 6px;
+    padding: 15px 27px;
+    background: var(--gold);
+    color: #152238;
+    border: 1px solid var(--gold-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
     cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    margin: 5px;
+    transition: .25s;
 }
 
 button:hover {
-    background: #555;
+    background: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #0003;
 }
 
-.note {
-    color: #888;
+.actions p {
+    color: #8996a8;
     font-size: 11px;
-    margin-top: 15px;
+    margin-top: 18px;
+}
+
+.bottom {
+    text-align: center;
+    color: #66778c;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    body {
+        padding: 15px 12px 35px;
+    }
+
+    .intro {
+        margin: 40px auto 30px;
+    }
+
+    .certificate-wrap {
+        padding: 7px;
+    }
+
+    .certificate {
+        padding: 45px 20px 30px;
+    }
+
+    .corner {
+        width: 25px;
+        height: 25px;
+    }
+
+    .authority {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .body-text {
+        font-size: 17px;
+    }
+
+    .metadata {
+        font-size: 9px;
+    }
+}
+
+/* PRINT */
+
+@page {
+    size: A4 landscape;
+    margin: 10mm;
 }
 
 @media print {
     body {
-        background: white;
+        background: white !important;
         padding: 0;
+        min-height: auto;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
     }
 
-    header, .heading, .actions {
-        display: none;
+    header, .intro, .actions, .bottom {
+        display: none !important;
     }
 
-    main {
-        margin: 20px auto;
+    .certificate-wrap {
+        box-shadow: none;
+        margin: 0;
+        padding: 8px;
+        max-width: none;
     }
 
     .certificate {
-        box-shadow: none;
-        break-inside: avoid;
+        padding: 40px 25px 25px;
+    }
+
+    .certificate h2 {
+        font-size: 48px;
+    }
+
+    .recipient {
+        font-size: 37px;
+    }
+
+    .seal {
+        margin: 20px auto;
     }
 }
 </style>
@@ -220,92 +463,112 @@ button:hover {
 <body>
 
 <header>
-    <div class="logo">FIREWAVE<span>®</span></div>
-    <nav>CERTIFICATION PORTAL</nav>
+    <div class="brand">FIREWAVE<span>®</span></div>
+    <div class="header-right">OFFICIAL CERTIFICATION AUTHORITY 👾</div>
 </header>
 
-<main>
+<section class="intro">
+    <div class="eyebrow">DOCUMENT ISSUANCE DIVISION</div>
+    <h1>Certificate Verification 🐦</h1>
+    <p>One achievement. Zero brain cells. 💀</p>
+</section>
 
-    <div class="heading">
-        <small>OFFICIAL DOCUMENT ISSUANCE SYSTEM</small>
-        <h1>Certificate Verification 👾</h1>
-    </div>
+<main class="certificate-wrap">
 
-    <section class="certificate">
+<section class="certificate">
 
-        <div class="emoji">👾 🐦 💀</div>
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
 
-        <div class="institute">
+    <div class="content">
+
+        <div class="emblem">👾</div>
+
+        <div class="authority">
             FIREWAVE INSTITUTE OF QUESTIONABLE ACHIEVEMENTS
         </div>
 
         <h2>Certificate of Idiocy</h2>
 
-        <p class="description">
-            This document hereby certifies that
-        </p>
+        <div class="subtitle">
+            Awarded in recognition of outstanding incompetence
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="presented">
+            THIS DOCUMENT HEREBY CERTIFIES THAT
+        </div>
 
         <div class="recipient" id="recipient">
             Saanvi K
         </div>
 
-        <p class="description">
-            has successfully demonstrated exceptional
-            commitment, dedication and extraordinary
-            levels of questionable decision-making.
-        </p>
+        <div class="body-text">
+            Having successfully completed an extensive
+            evaluation of intelligence, common sense and
+            questionable life decisions, the individual
+            named above has demonstrated exceptional
+            eligibility for the following distinction:
+        </div>
 
         <div class="award">
-            IS NOW A CERTIFIED IDIOT 💀
+            IS NOW A <span>CERTIFIED IDIOT</span> 💀
         </div>
 
-        <p class="description">
-            The recipient has officially fulfilled all
-            requirements established by the Council
-            of Absolutely Unnecessary Qualifications.
-        </p>
+        <div class="body-text">
+            This honour is hereby bestowed upon the recipient
+            with absolutely no possibility of appeal.
+        </div>
 
         <div class="seal">
-            100%<br>IDIOT<br>APPROVED
+            <strong>100% VERIFIED</strong>
+            <small>🐦 IDIOT APPROVED</small>
         </div>
 
-        <div class="details">
-            CERTIFICATE NO: FW-69420-IDIOT<br>
-            CLASSIFICATION: EXTREMELY QUESTIONABLE<br>
-            STATUS: PERMANENTLY CERTIFIED 🐦
+        <div class="metadata">
+            CERTIFICATE NO. : FW-69420-IDIOT<br>
+            CLASSIFICATION : EXTREMELY QUESTIONABLE<br>
+            VALIDITY : ETERNITY<br>
+            STATUS : PERMANENTLY CERTIFIED 👾
         </div>
 
-        <div class="signature">
-            The Bird 🐦
-        </div>
+        <div class="signature">The Bird 🐦</div>
 
         <div class="sign-label">
             CHIEF CERTIFICATION OFFICER
         </div>
 
-        <div class="certificate-footer">
-            FIREWAVE.IN · ISSUED FOR ENTERTAINMENT PURPOSES 👾
+        <div class="cert-footer">
+            FIREWAVE.IN &nbsp; • &nbsp; ISSUED FOR ENTERTAINMENT PURPOSES
+            &nbsp; • &nbsp; 💀
         </div>
 
-    </section>
-
-    <div class="actions">
-        <button onclick="window.print()">
-            DOWNLOAD CERTIFICATE ↓
-        </button>
-
-        <p class="note">
-            Congratulations. There is no going back. 💀
-        </p>
     </div>
 
+</section>
 </main>
+
+<div class="actions">
+    <button onclick="window.print()">
+        ↓ &nbsp; DOWNLOAD CERTIFICATE
+    </button>
+
+    <p>Congratulations. Your intellectual career has peaked. 💀🐦</p>
+</div>
+
+<div class="bottom">
+    FIREWAVE DIGITAL EXPERIENCES · 👾🐦💀
+</div>
 
 <script>
 const params = new URLSearchParams(window.location.search);
 const name = params.get("name") || "Saanvi K";
 
 document.getElementById("recipient").textContent = name;
+document.title = "Certificate of Idiocy | " + name;
 </script>
 
 </body>
