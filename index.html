@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FireWave | Classified Access</title>
+<meta name="theme-color" content="#f5f4ee">
+
+<title>A Little Reminder</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -14,214 +18,200 @@
 }
 
 body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
     min-height: 100vh;
+    background: #f5f4ee;
+    color: #343c34;
+    font-family: 'DM Sans', sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 25px;
 }
 
 .container {
     width: 100%;
-    max-width: 480px;
-    background: #111;
-    border: 1px solid #292929;
-    border-radius: 16px;
-    padding: 35px 25px;
+    max-width: 570px;
     text-align: center;
-    box-shadow: 0 0 50px rgba(255, 40, 40, 0.08);
+    padding: 55px 35px;
+    background: #fbfaf6;
+    border: 1px solid #e8e7dd;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(50,60,40,0.045);
+    animation: fadeIn 1s ease;
 }
 
-.logo {
-    color: #ff3838;
-    font-weight: bold;
-    letter-spacing: 4px;
-    font-size: 14px;
-    margin-bottom: 35px;
-}
-
-.tag {
-    color: #ff3838;
+.brand {
     font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
+    letter-spacing: 4px;
+    color: #87917c;
+    margin-bottom: 55px;
+    font-weight: 600;
+}
+
+.ornament {
+    color: #9aa58e;
+    font-size: 28px;
+    margin-bottom: 20px;
 }
 
 h1 {
-    font-size: 30px;
-    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 7vw, 45px);
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 18px;
 }
 
 .subtitle {
-    color: #888;
+    color: #8a8c80;
     font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 30px;
+    line-height: 1.9;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.divider {
+    width: 45px;
+    height: 1px;
+    background: #b7c0aa;
+    margin: 35px auto;
 }
 
 .name {
-    color: #ff3838;
-    font-size: 28px;
-    font-weight: bold;
-    margin: 25px 0;
-    word-break: break-word;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #68775f;
+    margin-bottom: 15px;
+}
+
+.message {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #77796e;
+    margin-bottom: 35px;
 }
 
 button {
-    background: #ff3838;
+    background: #77866c;
     color: white;
     border: none;
-    padding: 14px 25px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: bold;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 13px;
     cursor: pointer;
-    width: 100%;
-    transition: 0.2s;
+    transition: 0.3s;
 }
 
 button:hover {
-    background: #d92323;
-    transform: scale(1.02);
+    background: #596a50;
+    transform: translateY(-2px);
 }
 
-.progress {
-    height: 5px;
-    background: #292929;
-    border-radius: 10px;
-    margin: 25px 0;
-    overflow: hidden;
-}
-
-.bar {
-    height: 100%;
-    width: 0%;
-    background: #ff3838;
-    transition: width 0.1s;
-}
-
-.result {
+.reveal {
     display: none;
-    margin-top: 25px;
-    animation: appear 0.5s ease;
+    margin-top: 35px;
+    padding: 25px 20px;
+    background: #f0f1e9;
+    border-radius: 12px;
+    animation: appear 0.8s ease;
 }
 
-.result h2 {
-    color: #ff3838;
-    font-size: 26px;
-    margin-bottom: 12px;
+.reveal h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #68775f;
 }
 
-.result p {
-    color: #aaa;
-    line-height: 1.6;
+.reveal p {
     font-size: 14px;
+    line-height: 1.9;
+    color: #77796e;
 }
 
 .footer {
-    color: #555;
-    font-size: 11px;
-    margin-top: 35px;
+    margin-top: 55px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a5a69a;
 }
 
-@keyframes appear {
+@keyframes fadeIn {
     from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<main class="container">
 
-    <div class="logo">FIREWAVE // SYSTEM</div>
+    <div class="brand">A LITTLE REMINDER</div>
 
-    <div class="tag">CLASSIFIED NOTIFICATION</div>
+    <div class="ornament">✳</div>
 
-    <h1>Identity Verification</h1>
+    <h1>Take a moment.<br>Just for yourself.</h1>
 
     <p class="subtitle">
-        An important notification has been generated
-        for the following individual.
+        In the middle of everything happening around you,
+        here's a little space to pause and breathe.
     </p>
 
-    <div class="name" id="friendName">UNKNOWN USER</div>
+    <div class="divider"></div>
 
-    <button id="verifyBtn" onclick="verify()">
-        VERIFY MY IDENTITY
-    </button>
-
-    <div class="progress" id="progress" style="display:none">
-        <div class="bar" id="bar"></div>
+    <div class="name" id="name">
+        Pratham Bhandary
     </div>
 
-    <div id="status" style="color:#888;font-size:12px;margin-top:15px"></div>
+    <p class="message">
+        You are doing better than you think.<br>
+        Don't forget to smile, take a breath,<br>
+        and enjoy the little things.
+    </p>
 
-    <div class="result" id="result">
-        <h2>YOU GOT PRANKED 💀</h2>
+    <button onclick="showMessage()" id="button">
+        A little something for you →
+    </button>
+
+    <div class="reveal" id="reveal">
+        <h2>Well, well, well.</h2>
+
         <p>
-            Congratulations, <b id="finalName"></b>!
+            You actually thought this was going
+            to be a motivational website? 😂
             <br><br>
-            After extensive investigation, FireWave
-            has officially confirmed that you are
-            an absolute legend of stupidity.
+            Congratulations, <span id="finalName">Pratham Bhandary</span>.
+            You've officially wasted 30 seconds
+            of your precious life.
             <br><br>
-            Your application for common sense
-            has been rejected.
+            Anyway, have a wonderful day. ❤️
         </p>
     </div>
 
     <div class="footer">
-        FIREWAVE.IN · JUST FOR FUN
+        MADE WITH A LITTLE TOO MUCH FREE TIME
     </div>
 
-</div>
+</main>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const name = params.get("name") || "Saanvi K";
+const name = "Pratham Bhandary";
 
-// Display the name safely
-document.getElementById("friendName").textContent = name;
+document.getElementById("name").textContent = name;
 document.getElementById("finalName").textContent = name;
 
-function verify() {
-    const btn = document.getElementById("verifyBtn");
-    const progress = document.getElementById("progress");
-    const bar = document.getElementById("bar");
-    const status = document.getElementById("status");
-    const result = document.getElementById("result");
-
-    btn.style.display = "none";
-    progress.style.display = "block";
-
-    let value = 0;
-
-    const messages = [
-        "Initializing verification...",
-        "Checking common sense...",
-        "Analyzing brain activity...",
-        "Searching for intelligence...",
-        "Finalizing investigation..."
-    ];
-
-    const timer = setInterval(() => {
-        value += 2;
-        bar.style.width = value + "%";
-
-        status.textContent =
-            messages[Math.min(4, Math.floor(value / 20))];
-
-        if (value >= 100) {
-            clearInterval(timer);
-            status.textContent = "VERIFICATION COMPLETE.";
-            result.style.display = "block";
-        }
-    }, 70);
+function showMessage() {
+    document.getElementById("reveal").style.display = "block";
+    document.getElementById("button").style.display = "none";
 }
 </script>
 
